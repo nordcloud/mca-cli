@@ -32,14 +32,13 @@
     "chalk": "^6.0.1",
     "diff": "^4.0.2",
     "handlebars": "^4.7.10",
-    "js-yaml": "^3.13.1",
+    "js-yaml": "^5.5.1",
     "picomatch": "^2.2.2",
     "yargs": "^15.1.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
     "@types/diff": "^4.0.2",
-    "@types/js-yaml": "^3.12.2",
     "@types/node": "^20.19.43",
     "@types/picomatch": "^2.2.1",
     "@types/yargs": "^15.0.3",
@@ -47,7 +46,7 @@
     "@typescript-eslint/parser": "^8.75.0",
     "ava": "^3.3.0",
     "eslint": "^9.39.5",
-    "standard-version": "^9.0.0",
+    "standard-version": "^9.5.0",
     "ts-node": "^8.6.2",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.75.0"
