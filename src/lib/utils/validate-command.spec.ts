@@ -1,4 +1,5 @@
-import test from 'ava';
+import test from 'node:test';
+import assert from 'node:assert/strict';
 import IsValid, { ArgV } from './validate-command';
 
 const args1: ArgV = {
@@ -19,12 +20,12 @@ const args4: ArgV = {
   _: ['monitoring', 'initi'],
 };
 
-test('Allow valid commands', t => {
-  t.is(IsValid(args1), true);
-  t.is(IsValid(args2), true);
+test('Allow valid commands', () => {
+  assert.equal(IsValid(args1), true);
+  assert.equal(IsValid(args2), true);
 });
 
-test('Deny invalid commands', t => {
-  t.is(IsValid(args3), false);
-  t.is(IsValid(args4), false);
+test('Deny invalid commands', () => {
+  assert.equal(IsValid(args3), false);
+  assert.equal(IsValid(args4), false);
 });

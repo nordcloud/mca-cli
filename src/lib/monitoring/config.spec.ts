@@ -1,8 +1,9 @@
-import test from 'ava';
+import test from 'node:test';
+import assert from 'node:assert/strict';
 
 import * as config from './config';
 
-test('generate config', t => {
+test('generate config', () => {
   const args = {
     config: 'test',
     profile: 'test',
@@ -16,11 +17,11 @@ test('generate config', t => {
     verbose: false,
   };
   const conf = new config.ConfigGenerator(args);
-  t.is(conf.getConfig().cli.version, 1);
-  t.is(conf.getConfig().cli.profile, 'test');
+  assert.equal(conf.getConfig().cli.version, 1);
+  assert.equal(conf.getConfig().cli.profile, 'test');
 });
 
-test('generate config without profile or region', t => {
+test('generate config without profile or region', () => {
   const args = {
     config: 'test',
     service: ['lambda'],
@@ -32,11 +33,11 @@ test('generate config without profile or region', t => {
     verbose: false,
   };
   const conf = new config.ConfigGenerator(args);
-  t.is(conf.getConfig().cli.version, 1);
-  t.is(conf.getConfig().cli.profile, '');
+  assert.equal(conf.getConfig().cli.version, 1);
+  assert.equal(conf.getConfig().cli.profile, '');
 });
 
-test('add endpoint', async t => {
+test('add endpoint', async () => {
   const args = {
     config: 'test',
     service: ['lambda'],
@@ -49,10 +50,10 @@ test('add endpoint', async t => {
   };
   const conf = new config.ConfigGenerator(args);
   await conf.setPagerDutyEndpoint(args);
-  t.is(conf.getConfig().custom.snsTopic?.critical?.endpoints?.length, 1);
+  assert.equal(conf.getConfig().custom.snsTopic?.critical?.endpoints?.length, 1);
 });
 
-test('Combine earlier endpoints', async t => {
+test('Combine earlier endpoints', async () => {
   const args = {
     config: 'test',
     service: ['lambda'],
@@ -70,10 +71,10 @@ test('Combine earlier endpoints', async t => {
   args.endpoints = ['https://events.pagerduty.com/integration/abcb/enqueue2'];
   await conf.setPagerDutyEndpoint(args);
 
-  t.is(conf.getConfig().custom.snsTopic?.critical?.endpoints?.length, 2);
+  assert.equal(conf.getConfig().custom.snsTopic?.critical?.endpoints?.length, 2);
 });
 
-test('Combine earlier endpoints should filter out same endpoints', async t => {
+test('Combine earlier endpoints should filter out same endpoints', async () => {
   const args = {
     config: 'test',
     service: ['lambda'],
@@ -90,5 +91,5 @@ test('Combine earlier endpoints should filter out same endpoints', async t => {
   // Add same endpoints again
   await conf.setPagerDutyEndpoint(args);
 
-  t.is(conf.getConfig().custom.snsTopic?.critical?.endpoints?.length, 1);
+  assert.equal(conf.getConfig().custom.snsTopic?.critical?.endpoints?.length, 1);
 });
