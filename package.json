@@ -27,40 +27,30 @@
     "prepare": "npm run build"
   },
   "dependencies": {
+    "@inquirer/prompts": "^9.0.0",
     "aws-sdk": "^2.1219.0",
-    "chalk": "^4.0.0",
+    "chalk": "^6.0.1",
     "diff": "^4.0.2",
-    "handlebars": "^4.7.6",
+    "handlebars": "^4.7.10",
     "js-yaml": "^3.13.1",
     "picomatch": "^2.2.2",
     "yargs": "^15.1.0"
   },
   "devDependencies": {
-    "@inquirer/prompts": "^9.0.0",
+    "@eslint/js": "^9.39.5",
     "@types/diff": "^4.0.2",
     "@types/js-yaml": "^3.12.2",
     "@types/node": "^20.19.43",
     "@types/picomatch": "^2.2.1",
     "@types/yargs": "^15.0.3",
-    "@typescript-eslint/eslint-plugin": "^2.20.0",
-    "@typescript-eslint/parser": "^2.20.0",
+    "@typescript-eslint/eslint-plugin": "^8.75.0",
+    "@typescript-eslint/parser": "^8.75.0",
     "ava": "^3.3.0",
-    "eslint": "^6.8.0",
-    "eslint-plugin-import": "^2.20.1",
+    "eslint": "^9.39.5",
     "standard-version": "^9.0.0",
     "ts-node": "^8.6.2",
-    "typescript": "^5.9.3"
-  },
-  "eslintConfig": {
-    "parser": "@typescript-eslint/parser",
-    "plugins": [
-      "@typescript-eslint"
-    ],
-    "extends": [
-      "eslint:recommended",
-      "plugin:@typescript-eslint/eslint-recommended",
-      "plugin:@typescript-eslint/recommended"
-    ]
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0"
   },
   "ava": {
     "extensions": [
