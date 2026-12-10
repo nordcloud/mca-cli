@@ -135,7 +135,7 @@ export class ConfigGenerator {
    */
   public async loadFromFile(configPath: string): Promise<void> {
     const content = await fs.readFile(configPath);
-    this.config = yaml.load(content);
+    this.config = yaml.load(content) as Config;
   }
 
   /**
@@ -863,7 +863,6 @@ export class ConfigGenerator {
       return;
     }
 
-    /* eslint-disable @typescript-eslint/camelcase */
     const defaultConfig = {
       cluster_failed_node_count: {
         enabled: true,

@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
 import * as AWS from 'aws-sdk';
-import { prompt } from 'inquirer';
+import { input } from '@inquirer/prompts';
 
 import { debug, error } from '../logger';
 
@@ -14,9 +14,7 @@ import { debug, error } from '../logger';
 async function tokenCodeFn(serialArn: string, cb: (err?: Error, token?: string) => void): Promise<void> {
   debug('Require MFA token for serial ARN', serialArn);
   try {
-    const { token } = await prompt({
-      type: 'input',
-      name: 'token',
+    const token = await input({
       message: `MFA token for ${serialArn}: `,
       default: '',
     });
@@ -24,7 +22,7 @@ async function tokenCodeFn(serialArn: string, cb: (err?: Error, token?: string) 
     cb(undefined, token);
   } catch (err) {
     debug('Failed to get MFA token', err);
-    cb(err);
+    cb(err as Error);
   }
 }
 
@@ -151,7 +149,7 @@ export async function setAWSCredentials(profile?: string, region?: string, sso?:
     const credentials = await new AWS.CredentialProviderChain(sources).resolvePromise();
     AWS.config.update({ credentials });
   } catch (err) {
-    error(err);
+    error('%O', err);
   }
 
   // If region is defined, then set that up as well

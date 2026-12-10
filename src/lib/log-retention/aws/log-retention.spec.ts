@@ -1,8 +1,9 @@
-import test from 'ava';
+import test from 'node:test';
+import assert from 'node:assert/strict';
 
 import { ValidatePrefix } from './update';
 
-test('Validate log groups by prefix', t => {
+test('Validate log groups by prefix', () => {
   const args = {
     prefix: '/aws/lambda/',
     logGroupName: '/aws/lambda/',
@@ -13,6 +14,6 @@ test('Validate log groups by prefix', t => {
     logGroupName: '/aws/lambda/b',
   };
 
-  t.is(ValidatePrefix(args.logGroupName, args.prefix), true);
-  t.is(ValidatePrefix(args2.logGroupName, args2.prefix), false);
+  assert.equal(ValidatePrefix(args.logGroupName, args.prefix), true);
+  assert.equal(ValidatePrefix(args2.logGroupName, args2.prefix), false);
 });
